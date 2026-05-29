@@ -1,76 +1,88 @@
-# Vida em Ascensão
+# Vida em Ascensão — Painel Manual
 
-Um mini jogo web de gamificação da vida.
+Este projeto é um painel manual de vida gamificada.
 
-O personagem começa com:
+A ideia **não** é o jogo tomar decisões automaticamente. O usuário altera manualmente:
 
-- Ensino Fundamental;
-- sem emprego;
-- pouco dinheiro;
-- baixa reputação;
-- transporte público;
-- moradia simples.
+- idade;
+- escolaridade;
+- área de carreira;
+- cargo;
+- nível de carreira;
+- renda mensal;
+- custo mensal;
+- reserva;
+- patrimônio;
+- dívidas;
+- moradia;
+- veículo;
+- cursos;
+- formações;
+- idiomas;
+- atributos;
+- metas;
+- linha do tempo.
 
-Com o tempo, o jogador evolui por estudo, trabalho, cursos, networking, inglês, projetos e empreendedorismo.
+Com isso, o painel atualiza a vida do personagem e mostra:
 
-## Trilhas de carreira
+- onde a pessoa está agora;
+- para onde ela está indo;
+- quais lacunas existem;
+- como está a evolução visual de vida;
+- qual é o próximo nível profissional.
 
-O jogo começa com 5 áreas:
+## Veículos incluídos
 
-1. Tecnologia e Dados
-2. Saúde e Cuidado
-3. Negócios, Gestão e Finanças
-4. Educação, Comunicação e Conhecimento
-5. Direito, Governo e Liderança Pública
+O usuário pode escolher manualmente:
 
-## Veículos disponíveis
-
-A evolução visual inclui veículos como:
-
-- transporte público;
+- transporte público / ônibus;
+- nenhum veículo;
 - bicicleta;
+- patinete;
 - moto usada;
-- carro popular;
-- sedan confortável;
-- SUV premium;
+- carro popular usado;
+- carro confortável;
+- SUV / carro premium;
 - carro esportivo;
-- Ferrari.
+- Ferrari;
+- veículo personalizado.
 
-## Como jogar localmente
+## Como rodar
 
-Baixe os arquivos e abra `index.html` no navegador.
+Abra o arquivo `index.html` no navegador.
+
+Não precisa instalar nada.
 
 ## Como publicar no GitHub Pages
 
 1. Crie um repositório no GitHub.
-2. Envie os arquivos:
+2. Envie estes arquivos:
    - `index.html`
    - `style.css`
-   - `game.js`
+   - `app.js`
    - `README.md`
 3. Vá em **Settings > Pages**.
 4. Em **Build and deployment**, escolha:
    - Source: `Deploy from a branch`
    - Branch: `main`
    - Folder: `/root`
-5. Salve e abra o link gerado pelo GitHub Pages.
+5. Salve.
+6. Abra o link gerado pelo GitHub Pages.
 
-## Estrutura do projeto
+## Como os dados são salvos
 
-```txt
-vida-em-ascensao-game/
-├── index.html
-├── style.css
-├── game.js
-└── README.md
-```
+Os dados ficam salvos no navegador usando `localStorage`.
 
-## Próximas melhorias recomendadas
+O usuário também pode:
 
-- Sistema de diploma com mensalidade e bolsa.
-- Sistema de dívida.
-- Eventos familiares mais profundos.
-- Sistema de casamento, filhos e moradia.
-- Empresas próprias com funcionários.
-- Política, eleições e campanha.
-- Rankings de especialista, empresário, consultor e presidente.
+- exportar o perfil em JSON;
+- importar um JSON salvo anteriormente.
+
+## Próximos passos recomendados
+
+- Criar contas/perfis múltiplos.
+- Adicionar gráficos de evolução.
+- Criar modo "vida real" e modo "personagem fictício".
+- Criar checklist de próximos passos.
+- Criar sistema de fotos ou avatares personalizados.
+- Adicionar metas por área: dinheiro, saúde, estudo, carreira e relações.

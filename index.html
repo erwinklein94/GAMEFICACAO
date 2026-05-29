@@ -3,139 +3,294 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vida em Ascensão</title>
+  <title>Vida em Ascensão — Painel Manual</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <header class="topbar">
     <div>
+      <span class="eyebrow">Painel manual de vida gamificada</span>
       <h1>Vida em Ascensão</h1>
-      <p>Um RPG de gamificação da vida: comece do zero e suba até o topo.</p>
+      <p>Edite sua vida real ou fictícia manualmente e veja com clareza onde você está, o que já construiu e para onde está indo.</p>
     </div>
+
     <div class="top-actions">
       <button id="saveBtn" class="secondary">Salvar</button>
+      <button id="exportBtn" class="secondary">Exportar JSON</button>
+      <label class="file-btn">
+        Importar JSON
+        <input id="importFile" type="file" accept="application/json" />
+      </label>
       <button id="resetBtn" class="danger">Reiniciar</button>
     </div>
   </header>
 
   <main class="layout">
-    <section class="panel character-panel">
-      <div class="character-header">
+    <section class="panel hero-panel">
+      <div class="character-headline">
         <div>
-          <h2 id="charNameTitle">Seu personagem</h2>
-          <p id="charSubtitle">Ensino Fundamental • Sem emprego • Pobre</p>
+          <h2 id="profileName">Seu personagem</h2>
+          <p id="profileSubtitle">Começando a mapear a própria vida</p>
         </div>
-        <span id="lifeStageBadge" class="badge">Começo do zero</span>
+        <span id="lifeBadge" class="badge">Manual</span>
       </div>
 
       <div class="avatar-scene" id="avatarScene">
         <div class="home" id="homeVisual">
           <div class="roof"></div>
           <div class="house-body">
-            <span id="homeLabel">casa simples</span>
+            <span id="homeLabel">moradia simples</span>
           </div>
         </div>
 
-        <div class="avatar" id="avatar">
+        <div class="avatar" id="avatarVisual" aria-label="Personagem visual">
           <div class="head"></div>
-          <div class="body"></div>
+          <div class="torso"></div>
           <div class="legs"></div>
+          <div class="accessory" id="avatarAccessory">🎒</div>
         </div>
 
         <div class="vehicle" id="vehicleVisual">
-          <div class="vehicle-icon" id="vehicleIcon">🚌</div>
-          <div class="vehicle-name" id="vehicleName">Transporte público</div>
+          <div id="vehicleIcon" class="vehicle-icon">🚌</div>
+          <div id="vehicleName" class="vehicle-name">Transporte público</div>
         </div>
       </div>
 
-      <div class="form-grid">
-        <label>
-          Nome
-          <input id="nameInput" type="text" placeholder="Digite o nome do personagem" maxlength="24" />
-        </label>
-
-        <label>
-          Área de carreira
-          <select id="careerSelect"></select>
-        </label>
-
-        <label>
-          Veículo atual
-          <select id="vehicleSelect"></select>
-        </label>
-      </div>
-
-      <button id="applyProfileBtn">Aplicar escolhas</button>
-    </section>
-
-    <section class="panel stats-panel">
-      <h2>Status</h2>
-
-      <div class="status-grid">
-        <div class="status-card">
+      <div class="summary-grid">
+        <article class="summary-card">
           <span>Idade</span>
-          <strong id="ageValue">16</strong>
-        </div>
-        <div class="status-card">
-          <span>Rodada</span>
-          <strong id="roundValue">1</strong>
-        </div>
-        <div class="status-card">
-          <span>Dinheiro</span>
-          <strong id="moneyValue">R$ 150</strong>
-        </div>
-        <div class="status-card">
+          <strong id="summaryAge">16</strong>
+        </article>
+        <article class="summary-card">
           <span>Renda mensal</span>
-          <strong id="incomeValue">R$ 0</strong>
+          <strong id="summaryIncome">R$ 0</strong>
+        </article>
+        <article class="summary-card">
+          <span>Patrimônio líquido</span>
+          <strong id="summaryNetWorth">R$ 0</strong>
+        </article>
+        <article class="summary-card">
+          <span>Nível de vida</span>
+          <strong id="summaryLifeLevel">Começo</strong>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel dashboard-panel">
+      <h2>Onde estou agora</h2>
+      <div id="whereNow" class="insight-box"></div>
+
+      <h2>Para onde estou indo</h2>
+      <div id="whereGoing" class="insight-box"></div>
+
+      <h2>Lacunas principais</h2>
+      <div id="gapList" class="gap-list"></div>
+    </section>
+
+    <section class="panel editor-panel">
+      <h2>Editar vida manualmente</h2>
+
+      <div class="editor-section">
+        <h3>Identidade</h3>
+        <div class="form-grid">
+          <label>
+            Nome
+            <input id="name" type="text" maxlength="40" placeholder="Ex: Lucas, Ana, Erwin..." />
+          </label>
+
+          <label>
+            Idade
+            <input id="age" type="number" min="0" max="120" />
+          </label>
+
+          <label>
+            Cidade / país
+            <input id="location" type="text" placeholder="Ex: São Paulo, Brasil" />
+          </label>
+
+          <label>
+            Área principal
+            <select id="careerArea"></select>
+          </label>
+
+          <label>
+            Grande objetivo
+            <select id="bigGoal"></select>
+          </label>
+
+          <label>
+            Nível de carreira
+            <select id="careerLevel"></select>
+          </label>
         </div>
       </div>
 
-      <div class="bars" id="bars"></div>
+      <div class="editor-section">
+        <h3>Estudo e profissão</h3>
+        <div class="form-grid">
+          <label>
+            Escolaridade atual
+            <select id="education"></select>
+          </label>
 
-      <div class="profile-box">
-        <p><strong>Escolaridade:</strong> <span id="educationValue">Ensino Fundamental</span></p>
-        <p><strong>Cargo:</strong> <span id="jobValue">Desempregado</span></p>
-        <p><strong>Classe social:</strong> <span id="classValue">Pobre</span></p>
-        <p><strong>Idiomas:</strong> <span id="languagesValue">Português básico</span></p>
-        <p><strong>Cursos:</strong> <span id="coursesValue">Nenhum</span></p>
+          <label>
+            Status profissional
+            <select id="workStatus"></select>
+          </label>
+
+          <label>
+            Cargo atual
+            <input id="currentRole" type="text" placeholder="Ex: desempregado, analista júnior..." />
+          </label>
+
+          <label>
+            Empresa / projeto atual
+            <input id="organization" type="text" placeholder="Ex: nenhuma, clínica, startup..." />
+          </label>
+
+          <label>
+            Renda mensal
+            <input id="income" type="number" min="0" step="100" />
+          </label>
+
+          <label>
+            Custo mensal
+            <input id="monthlyCost" type="number" min="0" step="100" />
+          </label>
+        </div>
+
+        <div class="textarea-grid">
+          <label>
+            Cursos, certificados e treinamentos
+            <textarea id="courses" rows="5" placeholder="Um por linha. Ex: Excel básico&#10;Inglês A1&#10;Curso de vendas"></textarea>
+          </label>
+
+          <label>
+            Graduações, técnicos e formações
+            <textarea id="degrees" rows="5" placeholder="Um por linha. Ex: Ensino médio completo&#10;Técnico em Administração"></textarea>
+          </label>
+
+          <label>
+            Idiomas
+            <textarea id="languages" rows="5" placeholder="Um por linha. Ex: Português nativo&#10;Inglês básico"></textarea>
+          </label>
+        </div>
       </div>
-    </section>
 
-    <section class="panel mission-panel">
-      <h2>Missão 01 — Sair da Estaca Zero</h2>
-      <p>
-        Você tem 4 rodadas, cada uma representando 6 meses.
-        Complete pelo menos 4 objetivos para vencer a primeira missão.
-      </p>
-      <ul id="missionList" class="mission-list"></ul>
-    </section>
+      <div class="editor-section">
+        <h3>Dinheiro, moradia e veículo</h3>
+        <div class="form-grid">
+          <label>
+            Dinheiro / reserva
+            <input id="cash" type="number" min="0" step="100" />
+          </label>
 
-    <section class="panel actions-panel">
-      <h2>Escolha até 3 ações nesta rodada</h2>
-      <p class="muted">Depois de escolher, clique em “Finalizar rodada”.</p>
-      <div id="actionsList" class="actions-list"></div>
-      <div class="selected-actions">
-        <strong>Ações escolhidas:</strong>
-        <span id="selectedActionsText">nenhuma</span>
+          <label>
+            Patrimônio total
+            <input id="assets" type="number" min="0" step="100" />
+          </label>
+
+          <label>
+            Dívidas
+            <input id="debt" type="number" min="0" step="100" />
+          </label>
+
+          <label>
+            Moradia atual
+            <select id="housing"></select>
+          </label>
+
+          <label>
+            Veículo atual
+            <select id="vehicle"></select>
+          </label>
+
+          <label>
+            Veículo personalizado
+            <input id="customVehicle" type="text" placeholder="Ex: Gol 2012, Ferrari F8..." />
+          </label>
+        </div>
       </div>
-      <button id="finishRoundBtn" class="primary">Finalizar rodada</button>
+
+      <div class="editor-section">
+        <h3>Atributos pessoais e profissionais</h3>
+        <div id="attributesGrid" class="attributes-grid"></div>
+      </div>
+
+      <div class="editor-section">
+        <h3>Metas e direção</h3>
+        <div class="form-grid">
+          <label>
+            Renda mensal desejada
+            <input id="targetIncome" type="number" min="0" step="500" />
+          </label>
+
+          <label>
+            Patrimônio desejado
+            <input id="targetAssets" type="number" min="0" step="1000" />
+          </label>
+
+          <label>
+            Idade alvo
+            <input id="targetAge" type="number" min="0" max="120" />
+          </label>
+
+          <label>
+            Próximo marco concreto
+            <input id="nextMilestone" type="text" placeholder="Ex: concluir técnico, trocar de emprego..." />
+          </label>
+        </div>
+
+        <label class="full-label">
+          Motivo / visão de futuro
+          <textarea id="lifeVision" rows="4" placeholder="Escreva por que essa evolução importa."></textarea>
+        </label>
+      </div>
     </section>
 
     <section class="panel career-panel">
-      <h2>Trilha de carreira</h2>
+      <h2>Mapa da carreira</h2>
+      <p class="muted">O nível não sobe sozinho. Você muda manualmente quando sentir que sua vida chegou naquele ponto.</p>
       <div id="careerTrack" class="career-track"></div>
     </section>
 
-    <section class="panel log-panel">
-      <h2>Diário da vida</h2>
-      <div id="logBox" class="log-box"></div>
+    <section class="panel inventory-panel">
+      <h2>Inventário de vida</h2>
+      <div class="inventory-grid">
+        <article>
+          <h3>Cursos</h3>
+          <ul id="coursesList"></ul>
+        </article>
+        <article>
+          <h3>Formações</h3>
+          <ul id="degreesList"></ul>
+        </article>
+        <article>
+          <h3>Idiomas</h3>
+          <ul id="languagesList"></ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel timeline-panel">
+      <h2>Linha do tempo manual</h2>
+      <p class="muted">Registre conquistas, viradas, perdas, promoções e decisões importantes.</p>
+
+      <div class="timeline-form">
+        <input id="eventDate" type="date" />
+        <input id="eventTitle" type="text" placeholder="Título do evento" />
+        <input id="eventNote" type="text" placeholder="Descrição curta" />
+        <button id="addEventBtn">Adicionar</button>
+      </div>
+
+      <div id="timeline" class="timeline"></div>
     </section>
   </main>
 
   <footer>
-    <p>Projeto pronto para GitHub Pages • HTML + CSS + JavaScript puro</p>
+    <p>Projeto compatível com GitHub Pages • HTML + CSS + JavaScript puro • Dados salvos no navegador</p>
   </footer>
 
-  <script src="game.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>
