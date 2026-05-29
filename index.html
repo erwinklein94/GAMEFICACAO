@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vida em Ascensão</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Vida em Ascensão</h1>
+      <p>Um RPG de gamificação da vida: comece do zero e suba até o topo.</p>
+    </div>
+    <div class="top-actions">
+      <button id="saveBtn" class="secondary">Salvar</button>
+      <button id="resetBtn" class="danger">Reiniciar</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel character-panel">
+      <div class="character-header">
+        <div>
+          <h2 id="charNameTitle">Seu personagem</h2>
+          <p id="charSubtitle">Ensino Fundamental • Sem emprego • Pobre</p>
+        </div>
+        <span id="lifeStageBadge" class="badge">Começo do zero</span>
+      </div>
+
+      <div class="avatar-scene" id="avatarScene">
+        <div class="home" id="homeVisual">
+          <div class="roof"></div>
+          <div class="house-body">
+            <span id="homeLabel">casa simples</span>
+          </div>
+        </div>
+
+        <div class="avatar" id="avatar">
+          <div class="head"></div>
+          <div class="body"></div>
+          <div class="legs"></div>
+        </div>
+
+        <div class="vehicle" id="vehicleVisual">
+          <div class="vehicle-icon" id="vehicleIcon">🚌</div>
+          <div class="vehicle-name" id="vehicleName">Transporte público</div>
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <label>
+          Nome
+          <input id="nameInput" type="text" placeholder="Digite o nome do personagem" maxlength="24" />
+        </label>
+
+        <label>
+          Área de carreira
+          <select id="careerSelect"></select>
+        </label>
+
+        <label>
+          Veículo atual
+          <select id="vehicleSelect"></select>
+        </label>
+      </div>
+
+      <button id="applyProfileBtn">Aplicar escolhas</button>
+    </section>
+
+    <section class="panel stats-panel">
+      <h2>Status</h2>
+
+      <div class="status-grid">
+        <div class="status-card">
+          <span>Idade</span>
+          <strong id="ageValue">16</strong>
+        </div>
+        <div class="status-card">
+          <span>Rodada</span>
+          <strong id="roundValue">1</strong>
+        </div>
+        <div class="status-card">
+          <span>Dinheiro</span>
+          <strong id="moneyValue">R$ 150</strong>
+        </div>
+        <div class="status-card">
+          <span>Renda mensal</span>
+          <strong id="incomeValue">R$ 0</strong>
+        </div>
+      </div>
+
+      <div class="bars" id="bars"></div>
+
+      <div class="profile-box">
+        <p><strong>Escolaridade:</strong> <span id="educationValue">Ensino Fundamental</span></p>
+        <p><strong>Cargo:</strong> <span id="jobValue">Desempregado</span></p>
+        <p><strong>Classe social:</strong> <span id="classValue">Pobre</span></p>
+        <p><strong>Idiomas:</strong> <span id="languagesValue">Português básico</span></p>
+        <p><strong>Cursos:</strong> <span id="coursesValue">Nenhum</span></p>
+      </div>
+    </section>
+
+    <section class="panel mission-panel">
+      <h2>Missão 01 — Sair da Estaca Zero</h2>
+      <p>
+        Você tem 4 rodadas, cada uma representando 6 meses.
+        Complete pelo menos 4 objetivos para vencer a primeira missão.
+      </p>
+      <ul id="missionList" class="mission-list"></ul>
+    </section>
+
+    <section class="panel actions-panel">
+      <h2>Escolha até 3 ações nesta rodada</h2>
+      <p class="muted">Depois de escolher, clique em “Finalizar rodada”.</p>
+      <div id="actionsList" class="actions-list"></div>
+      <div class="selected-actions">
+        <strong>Ações escolhidas:</strong>
+        <span id="selectedActionsText">nenhuma</span>
+      </div>
+      <button id="finishRoundBtn" class="primary">Finalizar rodada</button>
+    </section>
+
+    <section class="panel career-panel">
+      <h2>Trilha de carreira</h2>
+      <div id="careerTrack" class="career-track"></div>
+    </section>
+
+    <section class="panel log-panel">
+      <h2>Diário da vida</h2>
+      <div id="logBox" class="log-box"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Projeto pronto para GitHub Pages • HTML + CSS + JavaScript puro</p>
+  </footer>
+
+  <script src="game.js"></script>
+</body>
+</html>
